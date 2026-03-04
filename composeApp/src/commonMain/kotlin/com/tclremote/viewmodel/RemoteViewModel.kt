@@ -100,6 +100,11 @@ class RemoteViewModel(
     fun previous() = sendCommand(commands.previous())
     fun next() = sendCommand(commands.next())
 
+    fun reconnectNow() {
+        if (_isConnected.value) return // already connected
+        connect()
+    }
+
     fun disconnect() {
         reconnectJob?.cancel()
         scope.launch {

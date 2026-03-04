@@ -31,6 +31,8 @@ kotlin {
                 implementation("io.insert-koin:koin-core:4.1.1")
                 implementation("io.insert-koin:koin-compose:4.1.1")
 
+                implementation("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.8.4")
+
             }
         }
         val androidMain by getting {
