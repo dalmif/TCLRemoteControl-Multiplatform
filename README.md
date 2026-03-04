@@ -1,6 +1,8 @@
 # TCL Remote
 
 A Kotlin Multiplatform (KMP) app for controlling TCL TVs. Runs on **Android** and **macOS** (desktop).
+<img width="412" height="749" alt="Screenshot 2026-03-05 at 00 50 55" src="https://github.com/user-attachments/assets/566b594c-7585-4e8b-9062-6f06467c19bd" />
+
 
 ## Requirements
 
