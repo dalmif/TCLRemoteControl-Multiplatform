@@ -101,6 +101,7 @@ compose.desktop {
             macOS {
                 packageVersion = "1.0.0"
                 bundleID = "com.tclremote"
+                iconFile.set(project.file("icon.icns"))
             }
         }
     }

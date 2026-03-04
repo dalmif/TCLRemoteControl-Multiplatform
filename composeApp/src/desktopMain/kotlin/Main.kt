@@ -26,6 +26,8 @@ import com.tclremote.platform.ConnectionRepository
 import com.tclremote.platform.ConnectionRepositoryDesktop
 import org.koin.core.context.startKoin
 import org.koin.dsl.module
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.res.loadImageBitmap
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -43,10 +45,15 @@ fun main() {
         }
 
         val windowState = WindowState(size = DpSize(380.dp, 720.dp))
+        @Suppress("DEPRECATION")
+        val appIcon = BitmapPainter(
+            loadImageBitmap(this::class.java.classLoader!!.getResourceAsStream("icon.png")!!)
+        )
 
         Window(
             onCloseRequest = ::exitApplication,
             title = "TCL Remote",
+            icon = appIcon,
             resizable = false,
             undecorated = true,
             state = windowState,
