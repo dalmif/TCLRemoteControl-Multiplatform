@@ -42,6 +42,10 @@ fun AppNav() {
                 ip = vm.ip,
                 isConnected = isConnected,
                 statusText = statusText,
+                onIpClick = {
+                    vm.disconnect()
+                    currentScreen = "connect"
+                },
                 onPower = { vm.power() },
                 onInput = { vm.input() },
                 onSettings = { vm.settings() },

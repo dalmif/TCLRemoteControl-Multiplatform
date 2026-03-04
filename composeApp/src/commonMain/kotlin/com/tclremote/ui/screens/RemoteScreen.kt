@@ -30,6 +30,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -69,6 +71,7 @@ fun RemoteScreen(
     ip: String,
     isConnected: Boolean,
     statusText: String,
+    onIpClick: () -> Unit,
     onPower: () -> Unit,
     onInput: () -> Unit,
     onSettings: () -> Unit,
@@ -88,6 +91,12 @@ fun RemoteScreen(
     onPlay: () -> Unit,
     onNext: () -> Unit,
 ) {
+    val haptic = LocalHapticFeedback.current
+    fun withHaptic(action: () -> Unit): () -> Unit = {
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        action()
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -100,48 +109,49 @@ fun RemoteScreen(
         StatusBar(
             ip = ip,
             isConnected = isConnected,
-            onPower = onPower,
+            onIpClick = onIpClick,
+            onPower = withHaptic(onPower),
         )
 
         Spacer(Modifier.height(12.dp))
 
         // --- Input selector row ---
         InputSelectorRow(
-            onInput = onInput,
-            onSettings = onSettings,
+            onInput = withHaptic(onInput),
+            onSettings = withHaptic(onSettings),
         )
 
         Spacer(Modifier.height(28.dp))
 
         // --- D-Pad ---
         DPad(
-            onUp = onDpadUp,
-            onDown = onDpadDown,
-            onLeft = onDpadLeft,
-            onRight = onDpadRight,
-            onOk = onDpadOk,
+            onUp = withHaptic(onDpadUp),
+            onDown = withHaptic(onDpadDown),
+            onLeft = withHaptic(onDpadLeft),
+            onRight = withHaptic(onDpadRight),
+            onOk = withHaptic(onDpadOk),
         )
 
         Spacer(Modifier.height(24.dp))
 
         // --- Volume, Middle controls, Channel ---
         ControlsRow(
-            onVolumeUp = onVolumeUp,
-            onVolumeDown = onVolumeDown,
-            onBack = onBack,
-            onHome = onHome,
-            onMute = onMute,
-            onChannelUp = onChannelUp,
-            onChannelDown = onChannelDown,
+            onVolumeUp = withHaptic(onVolumeUp),
+            onVolumeDown = withHaptic(onVolumeDown),
+            onBack = withHaptic(onBack),
+            onHome = withHaptic(onHome),
+            onMute = withHaptic(onMute),
+            onChannelUp = withHaptic(onChannelUp),
+            onChannelDown = withHaptic(onChannelDown),
         )
 
         Spacer(Modifier.height(24.dp))
 
         // --- Media controls ---
         MediaControls(
-            onPrevious = onPrevious,
-            onPlay = onPlay,
-            onNext = onNext,
+            onPrevious = withHaptic(onPrevious),
+            onPlay = withHaptic(onPlay),
+            onNext = withHaptic(onNext),
         )
     }
 }
@@ -152,6 +162,7 @@ fun RemoteScreen(
 private fun StatusBar(
     ip: String,
     isConnected: Boolean,
+    onIpClick: () -> Unit,
     onPower: () -> Unit,
 ) {
     Row(
@@ -162,7 +173,11 @@ private fun StatusBar(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .clickable(onClick = onIpClick),
+        ) {
             Text(
                 text = if (isConnected) "CONNECTED" else "DISCONNECTED",
                 color = if (isConnected) GreenOnline else Color(0xFFEF4444),
