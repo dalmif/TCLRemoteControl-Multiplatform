@@ -43,7 +43,6 @@ fun AppNav() {
                 isConnected = isConnected,
                 statusText = statusText,
                 onPower = { vm.power() },
-                onCast = { vm.cast() },
                 onInput = { vm.input() },
                 onSettings = { vm.settings() },
                 onDpadUp = { vm.dpadUp() },

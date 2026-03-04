@@ -70,7 +70,6 @@ fun RemoteScreen(
     isConnected: Boolean,
     statusText: String,
     onPower: () -> Unit,
-    onCast: () -> Unit,
     onInput: () -> Unit,
     onSettings: () -> Unit,
     onDpadUp: () -> Unit,
@@ -101,7 +100,6 @@ fun RemoteScreen(
         StatusBar(
             ip = ip,
             isConnected = isConnected,
-            onCast = onCast,
             onPower = onPower,
         )
 
@@ -154,7 +152,6 @@ fun RemoteScreen(
 private fun StatusBar(
     ip: String,
     isConnected: Boolean,
-    onCast: () -> Unit,
     onPower: () -> Unit,
 ) {
     Row(
@@ -189,14 +186,7 @@ private fun StatusBar(
                 }
             }
         }
-        IconButton(onClick = onCast) {
-            Icon(
-                painter = painterResource(Res.drawable.cast),
-                contentDescription = "Cast",
-                modifier = Modifier.size(22.dp),
-                tint = AccentBlue,
-            )
-        }
+
         Spacer(Modifier.width(4.dp))
         Box(
             modifier = Modifier
@@ -244,7 +234,7 @@ private fun InputSelectorRow(
             )
             Spacer(Modifier.width(8.dp))
             Text(
-                text = "HDMI 1",
+                text = "Change Input",
                 color = TextPrimary,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,

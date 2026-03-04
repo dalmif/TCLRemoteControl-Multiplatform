@@ -90,7 +90,6 @@ class RemoteViewModel(
     fun back() = sendCommand(commands.back())
     fun input() = sendCommand(commands.input())
     fun settings() = sendCommand(commands.settings())
-    fun cast() = sendCommand(commands.cast())
 
     // Channel
     fun channelUp() = sendCommand(commands.channelUp())
